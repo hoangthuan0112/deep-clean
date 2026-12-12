@@ -22,7 +22,7 @@
 #   1. archive bản Release (phiên bản và build number lấy từ git, scripts/set-version.sh)
 #   2. export có ký Developer ID và gửi Apple công chứng: dùng chứng chỉ Developer ID
 #      trong keychain cùng khoá App Store Connect đã lưu bằng
-#      `notarytool store-credentials $NOTARY_PROFILE` (mặc định DeepClean-Notary) nếu có,
+#      `notarytool store-credentials $NOTARY_PROFILE` (mặc định AppleNotary) nếu có,
 #      nếu không thì qua tài khoản Apple đang đăng nhập trong Xcode
 #   3. đóng dấu (staple) phiếu công chứng và kiểm bằng Gatekeeper
 #   4. đóng DeepClean-<phiên bản>.dmg (app + lối tắt Applications)
@@ -230,7 +230,7 @@ if ! $REUSE; then
 # MARK: 2. Export Developer ID và công chứng
 
 DEV_ID=$(security find-identity -v -p codesigning | sed -n "s/.*\"\(Developer ID Application: .*($TEAM_ID)\)\"/\1/p" | head -1)
-NOTARY_PROFILE="${NOTARY_PROFILE:-DeepClean-Notary}"
+NOTARY_PROFILE="${NOTARY_PROFILE:-AppleNotary}"
 LOCAL_SIGNING=false
 if [ -n "$DEV_ID" ] && xcrun notarytool history --keychain-profile "$NOTARY_PROFILE" >/dev/null 2>&1; then
     LOCAL_SIGNING=true
